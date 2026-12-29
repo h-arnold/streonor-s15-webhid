@@ -1,6 +1,6 @@
 {
   "name": "@h-arnold/streonor-s15-webhid",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Framework-independent TypeScript/ESM WebHID driver for the Streonor S15.",
   "type": "module",
   "repository": {
