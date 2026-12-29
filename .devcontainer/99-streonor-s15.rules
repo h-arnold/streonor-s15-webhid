@@ -1,0 +1,21 @@
+# Streonor S15 Max/S15 (USB 1500:3005) - host udev rule for the devcontainer.
+#
+# Install on the host (not in the container):
+#   sudo cp .devcontainer/99-streonor-s15.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules
+#   sudo udevadm trigger
+# Then unplug and replug the deck.
+#
+# Rootless Docker maps container root to your host user, but host groups such
+# as plugdev are not reliably mapped into the container user namespace, so
+# group-based device-node permissions can fail inside the container.
+# MODE="0666" scopes world read/write to this single vendor:product only; the
+# bind-mounted /dev/bus/usb then gives the container's Chromium the read/write
+# access WebHID needs. TAG+="uaccess" additionally grants the active logind
+# session user access on the host (useful for a host browser).
+SUBSYSTEM=="usb", ATTR{idVendor}=="1500", ATTR{idProduct}=="3005", MODE="0666", TAG+="uaccess"
+
+# Optional: hidraw node access for the native reference tooling in
+# ../reverse-engineer-s15. Not needed for WebHID in Chromium, which uses
+# /dev/bus/usb (usbfs) instead.
+# SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1500", ATTRS{idProduct}=="3005", MODE="0666", TAG+="uaccess"

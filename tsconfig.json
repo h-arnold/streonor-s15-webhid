@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "types": [
+      "node",
+      "w3c-web-hid"
+    ],
+    "noEmit": true
+  },
+  "include": [
+    "src/**/*.ts",
+    "dev/**/*.ts",
+    "tests/**/*.ts",
+    "*.config.ts",
+    "package.json"
+  ],
+  "exclude": [
+    "dist",
+    "node_modules"
+  ]
+}

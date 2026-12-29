@@ -1,0 +1,14 @@
+{
+  "browser": {
+    "browserName": "chromium",
+    "userDataDir": "/root/.playwright-mcp-profile",
+    "launchOptions": {
+      "executablePath": "/usr/bin/chromium",
+      "headless": true,
+      "args": [
+        "--no-sandbox",
+        "--disable-dev-shm-usage"
+      ]
+    }
+  }
+}

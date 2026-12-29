@@ -1,0 +1,47 @@
+{
+  "name": "streonor-s15-webhid",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+
+  // Rootless Docker maps container root to the host user, so the container
+  // must run as root: any other user maps to an unmapped sub-uid and loses
+  // access to the bind-mounted workspace and the USB device nodes.
+  "containerUser": "root",
+  "remoteUser": "root",
+  "updateRemoteUserUID": false,
+
+  "runArgs": [
+    // Live view of the host USB device tree so Chromium's WebHID can reach
+    // the Streonor S15 (1500:3005). Requires the host udev rule from
+    // 99-streonor-s15.rules (see README.md in this directory); replugs
+    // appear automatically without restarting the container.
+    "--volume", "/dev/bus/usb:/dev/bus/usb",
+    // USB device nodes are character devices with major number 189.
+    "--device-cgroup-rule=c 189:* rmw",
+    "--privileged"
+  ],
+
+  "forwardPorts": [5173, 4173],
+  "portsAttributes": {
+    "5173": {
+      "label": "Vite dev server (driver diagnostics)",
+      "onAutoForward": "notify"
+    },
+    "4173": {
+      "label": "Vite preview",
+      "onAutoForward": "silent"
+    }
+  },
+
+  "postCreateCommand": "npm ci",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint"
+      ]
+    }
+  }
+}
