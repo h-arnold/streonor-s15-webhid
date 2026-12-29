@@ -1,8 +1,15 @@
 {
-  "name": "streonor-s15-webhid",
+  "name": "@h-arnold/streonor-s15-webhid",
   "version": "0.0.0",
   "description": "Framework-independent TypeScript/ESM WebHID driver for the Streonor S15.",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/h-arnold/streonor-s15-webhid.git"
+  },
+  "publishConfig": {
+    "@h-arnold:registry": "https://npm.pkg.github.com"
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -27,7 +34,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "check": "npm run typecheck && npm run lint && npm run test && npm run build"
+    "check": "npm run typecheck && npm run lint && npm run test && npm run build",
+    "prepublishOnly": "npm run check"
   },
   "keywords": [
     "streonor",

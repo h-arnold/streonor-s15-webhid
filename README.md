@@ -1,4 +1,4 @@
-# streonor-s15-webhid
+# @h-arnold/streonor-s15-webhid
 
 A framework-independent TypeScript/ESM WebHID driver for the Streonor S15 Max/S15 (USB `1500:3005`). Browser applications bundle the driver; Node.js is used only for development tooling and tests.
 
@@ -29,10 +29,34 @@ The package entry point is `dist/index.js`, with declarations in `dist/index.d.t
 Package consumers can use:
 
 ```ts
-import { StreonorS15 } from 'streonor-s15-webhid';
+import { StreonorS15 } from '@h-arnold/streonor-s15-webhid';
 ```
 
 Within this repository, browser source can instead import from `./src/index.js`; the bundler resolves the TypeScript source. Direct `dist/` consumers should run `npm run build` first.
+
+## Installing from GitHub Packages
+
+This package is published to GitHub Packages under the `@h-arnold` scope. To install it in your project:
+
+1. Create a GitHub personal access token (classic) with the `read:packages` scope.
+2. Add the following to your project's `.npmrc`:
+
+   ```
+   @h-arnold:registry=https://npm.pkg.github.com
+   //npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN
+   ```
+
+3. Install the package:
+
+   ```sh
+   npm install @h-arnold/streonor-s15-webhid
+   ```
+
+Then import as usual:
+
+```ts
+import { StreonorS15 } from '@h-arnold/streonor-s15-webhid';
+```
 
 ## Devcontainer
 
@@ -45,8 +69,8 @@ One-time host setup: install the udev rule `.devcontainer/99-streonor-s15.rules`
 `StreonorS15.request()` must be called directly from the click task, before unrelated asynchronous work, so the browser preserves user activation.
 
 ```ts
-import { StreonorS15 } from 'streonor-s15-webhid';
-import type { S15DeckSnapshot } from 'streonor-s15-webhid';
+import { StreonorS15 } from '@h-arnold/streonor-s15-webhid';
+import type { S15DeckSnapshot } from '@h-arnold/streonor-s15-webhid';
 
 const connectButton = document.querySelector<HTMLButtonElement>('#connect');
 if (connectButton === null) {
@@ -117,8 +141,8 @@ Initial `request()`, `restore()`, and `open()` do **not** send wake, brightness,
 Implicit request/restore rejects multiple usable decks with `AMBIGUOUS_DEVICE`. List the validated candidates, let the application or user choose, and open that explicit `HIDDevice`:
 
 ```ts
-import { StreonorS15 } from 'streonor-s15-webhid';
-import type { S15DeviceCandidate } from 'streonor-s15-webhid';
+import { StreonorS15 } from '@h-arnold/streonor-s15-webhid';
+import type { S15DeviceCandidate } from '@h-arnold/streonor-s15-webhid';
 
 const candidates = await StreonorS15.list();
 
