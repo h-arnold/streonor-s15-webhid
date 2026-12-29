@@ -18,7 +18,7 @@ describe('package metadata and public entry', () => {
     expect(publicEntry.KEY_LAYOUT).toHaveLength(3);
     expect(publicEntry.ALL_WIRE_KEYS).toHaveLength(18);
 
-    expect(manifest.name).toBe('streonor-s15-webhid');
+    expect(manifest.name).toBe('@h-arnold/streonor-s15-webhid');
     expect(manifest.type).toBe('module');
     expect(manifest.files).toEqual(['dist']);
     expect(manifest.sideEffects).toBe(false);
